@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pace Video Studio</title>
+<meta name="description" content="Convert sermons to reels in minutes. Pace turns your Sunday service into a week of content: clips, captions, quotes and promos. Free, no watermark, runs on your laptop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pacestudio.app/">
+<meta property="og:title" content="Pace: convert sermons to reels in minutes">
+<meta property="og:description" content="Your Sunday service becomes a week of content. Clips, captions, quotes and promos. Free, no watermark, runs on your laptop.">
+<meta property="og:image" content="https://pacestudio.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Layout: one dark sanctuary at night. A full-bleed worship hero, then the week a single service becomes, then the tools, then the download. */
+:root {
+  --night: #0B0912;        /* page ground: near-black with a violet bias */
+  --night-2: #131021;      /* raised panels */
+  --line: #2A2440;         /* hairlines on night */
+  --text: #F3F0FA;         /* primary text */
+  --muted: #A9A2BF;        /* secondary text */
+  --violet: #8B5CF6;       /* Pace brand, start of the gradient */
+  --pink: #EC4899;         /* Pace brand, end of the gradient */
+  --gold: #FFC93C;         /* stage light; the caption highlight Pace uses */
+  --brand: linear-gradient(100deg, var(--violet), var(--pink));
+  --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 18px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+img, video { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-stretch: 125%; font-weight: 850; line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
+h3 { font-size: 1.35rem; font-stretch: 112%; font-weight: 800; line-height: 1.15; }
+p { margin: 0; }
+.eyebrow { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 60ch; }
+.grad { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; font: 700 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.4rem; border-radius: 999px; border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, background .2s; }
+.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 10px 30px -10px rgba(236, 72, 153, .6); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgba(236, 72, 153, .75); }
+.btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+
+/* Top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(11, 9, 18, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(42, 36, 64, .6); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+.logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 1.15rem; }
+.logo img { width: 30px; height: 30px; }
+.top nav { display: flex; align-items: center; gap: 1.6rem; font-size: .95rem; color: var(--muted); }
+.top nav a { text-decoration: none; }
+.top nav a:hover { color: var(--text); }
+.top .btn { padding: .7rem 1.1rem; font-size: .92rem; }
+@media (max-width: 760px) { .top nav a:not(.btn) { display: none; } }
+
+/* Hero */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: -2; }
+.hero-bg video, .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(120% 80% at 20% 30%, rgba(11,9,18,.55), rgba(11,9,18,.92) 70%),
+  linear-gradient(180deg, rgba(11,9,18,.3) 0%, var(--night) 100%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 3rem; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(2.7rem, 7.2vw, 5.6rem); }
+.hero h1 .hl { color: var(--gold); }
+.hero .sub { font-family: var(--display); font-stretch: 100%; font-weight: 600; font-size: clamp(1.2rem, 2.3vw, 1.6rem); line-height: 1.3; margin-top: 1.3rem; max-width: 30ch; }
+.hero .lead { margin-top: 1rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.trust { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.6rem; color: var(--muted); font-size: .95rem; }
+.trust span { display: inline-flex; align-items: center; gap: .45rem; }
+.trust svg { width: 18px; height: 18px; color: var(--gold); }
+.os-note { margin-top: .8rem; color: var(--muted); font-size: .88rem; }
+.os-note a { color: var(--text); }
+
+/* Phones */
+.phones { position: relative; display: flex; justify-content: center; align-items: center; min-height: 520px; }
+.phone { position: relative; width: 220px; aspect-ratio: 9 / 19.2; border-radius: 34px; padding: 9px; background: linear-gradient(160deg, #3a3350, #15121f); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06) inset; flex: none; }
+.phone video, .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 26px; background: #000; }
+.phone::before { content: ""; position: absolute; top: 16px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%); background: #000; border-radius: 12px; z-index: 2; }
+.phones .phone:nth-child(1) { transform: translateX(40px) rotate(-6deg) scale(.9); z-index: 1; opacity: .92; }
+.phones .phone:nth-child(2) { z-index: 3; width: 250px; }
+.phones .phone:nth-child(3) { transform: translateX(-40px) rotate(6deg) scale(.9); z-index: 1; opacity: .92; }
+.tag { position: absolute; z-index: 4; font: 700 .78rem/1 var(--body); padding: .5rem .75rem; border-radius: 999px; background: rgba(19,16,33,.9); border: 1px solid var(--line); white-space: nowrap; }
+.tag b { color: var(--gold); }
+.tag.t1 { top: 8%; left: 0; } .tag.t2 { bottom: 12%; right: 0; } .tag.t3 { bottom: 1%; left: 50%; transform: translateX(-50%); }
+@media (max-width: 980px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .phones { min-height: 0; padding-block: 1rem 2rem; }
+  .phone { width: 150px; } .phones .phone:nth-child(2) { width: 180px; }
+  .phones .phone:nth-child(1) { transform: translateX(28px) rotate(-6deg) scale(.9); }
+  .phones .phone:nth-child(3) { transform: translateX(-28px) rotate(6deg) scale(.9); }
+  .tag { display: none; }
+}
+
+/* Sections */
+section { padding-block: clamp(4rem, 9vw, 7rem); }
+.head { display: grid; gap: 1rem; max-width: 760px; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+
+/* Audience switch */
+.who { border-top: 1px solid var(--line); }
+.switch { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--night-2); border: 1px solid var(--line); gap: 4px; margin-bottom: 2rem; flex-wrap: wrap; }
+.switch button { font: 700 .98rem/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: .85rem 1.3rem; cursor: pointer; }
+.switch button[aria-selected="true"] { background: var(--brand); color: #fff; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.story h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.story .lead { margin-top: 1.2rem; }
+.pains { display: grid; gap: .9rem; margin-top: 1.8rem; padding: 0; list-style: none; }
+.pains li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: .8rem; align-items: start; }
+.pains svg { width: 22px; height: 22px; color: var(--gold); margin-top: 3px; }
+.story figure { margin: 0; }
+/* Stacks: real Pace panels at their own shape, overlapped like cards on a desk. Never stretched. */
+.stack { display: grid; min-width: 0; padding-bottom: 6px; }
+.stack > img { grid-area: 1 / 1; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--night-2);
+  box-shadow: 0 30px 70px -30px rgba(0,0,0,.85), 0 20px 60px -40px rgba(139,92,246,.6); }
+.stack .a { justify-self: start; align-self: start; }
+.stack .b { justify-self: end; align-self: start; }
+.stack .c { justify-self: center; align-self: start; }
+.gallery { columns: 3 280px; column-gap: 18px; }
+.gallery figure { break-inside: avoid; margin: 0 0 18px; display: grid; gap: .6rem; }
+.gallery img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--night-2); }
+.gallery figcaption { font-size: .92rem; color: var(--muted); }
+.gallery figcaption b { color: var(--text); font-weight: 700; }
+.shot { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 40px 90px -40px rgba(139, 92, 246, .55); background: var(--night-2); }
+@media (max-width: 860px) { .story { grid-template-columns: minmax(0, 1fr); } }
+
+/* The week */
+.week { background: radial-gradient(80% 60% at 50% 0%, rgba(139,92,246,.16), transparent 70%); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.day { display: grid; grid-template-rows: auto 1fr auto; gap: .6rem; min-width: 0; }
+.day .d { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: .8rem; letter-spacing: .14em; color: var(--muted); }
+.day.sun .d { color: var(--gold); }
+.tile { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 9 / 16; background: var(--night-2); border: 1px solid var(--line); }
+.tile video, .tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile.sq { display: grid; place-items: center; background: #0d0b14; }
+.tile.sq img { height: auto; object-fit: contain; }
+.tile .src { position: absolute; inset: auto 8px 8px 8px; font: 700 .72rem/1.2 var(--body); background: rgba(11,9,18,.78); border-radius: 8px; padding: .4rem .5rem; }
+.day.sun .tile { display: grid; place-items: center; text-align: center; padding: 1rem; background: linear-gradient(170deg, #2a1d4a, #120f1d); }
+.day.sun .tile strong { font-family: var(--display); font-stretch: 112%; font-size: 1rem; line-height: 1.2; }
+.day.sun .tile span { display: block; color: var(--muted); font-size: .82rem; margin-top: .4rem; }
+.day .what { font-size: .88rem; color: var(--muted); line-height: 1.35; }
+@media (max-width: 980px) { .days { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Steps */
+.steps { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
+.step { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.6rem, 4vw, 3.5rem); align-items: center; }
+.step:nth-child(even) .copy { order: 2; }
+.step .num { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 1rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; margin-bottom: 1.1rem; }
+.step h3 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-stretch: 118%; }
+.step p { color: var(--muted); margin-top: .9rem; max-width: 52ch; }
+.step .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.chip { font: 600 .82rem/1 var(--body); padding: .5rem .75rem; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+.step .shot.small { max-width: 520px; justify-self: center; }
+.outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.outputs img { border-radius: 16px; border: 1px solid var(--line); aspect-ratio: 9 / 16; object-fit: cover; width: 100%; }
+.outputs img:nth-child(2) { aspect-ratio: 4 / 5; }
+@media (max-width: 860px) { .step { grid-template-columns: minmax(0, 1fr); } .step:nth-child(even) .copy { order: 0; } }
+
+/* Tools */
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tool { padding: 1.6rem; border-radius: var(--radius); background: var(--night-2); border: 1px solid var(--line); display: grid; gap: .7rem; align-content: start; min-width: 0; }
+.tool svg { width: 28px; height: 28px; color: var(--gold); }
+.tool p { color: var(--muted); font-size: .97rem; }
+.tool.wide { grid-column: span 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.6rem; }
+.tool.wide .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tool.wide .pair img { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 980px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tool.wide { grid-column: span 2; } }
+@media (max-width: 620px) { .tools { grid-template-columns: minmax(0, 1fr); } .tool.wide { grid-column: auto; grid-template-columns: minmax(0, 1fr); } }
+
+/* Free */
+.free { border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,201,60,.05), transparent); }
+.free .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.ledger { display: grid; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--night-2); }
+.ledger div { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; padding: .95rem 1.2rem; border-top: 1px solid var(--line); font-size: .95rem; align-items: center; }
+.ledger div:first-child { border-top: 0; font: 700 .75rem/1.2 var(--display); font-stretch: 118%; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ledger .us { color: var(--gold); font-weight: 700; }
+.ledger .them { color: var(--muted); }
+@media (max-width: 860px) { .free .wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* Download */
+.download { text-align: left; }
+.dl-card { border-radius: 26px; padding: clamp(1.6rem, 4vw, 3rem); background: radial-gradient(90% 120% at 0% 0%, rgba(139,92,246,.35), transparent 60%), radial-gradient(80% 120% at 100% 100%, rgba(236,72,153,.28), transparent 60%), var(--night-2); border: 1px solid var(--line); display: grid; gap: 1.8rem; }
+.dl-card h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.platforms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.plat { display: grid; gap: .35rem; padding: 1.1rem 1.2rem; border-radius: 16px; border: 1px solid var(--line); background: rgba(11,9,18,.55); text-decoration: none; transition: border-color .2s, transform .15s; min-width: 0; }
+.plat:hover { border-color: var(--pink); transform: translateY(-2px); }
+.plat.me { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.plat strong { font-size: 1.02rem; }
+.plat span { color: var(--muted); font-size: .85rem; }
+.plat em { font-style: normal; font: 700 .7rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.small-print { color: var(--muted); font-size: .9rem; display: grid; gap: .35rem; }
+@media (max-width: 860px) { .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .platforms { grid-template-columns: minmax(0, 1fr); } }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--night-2); padding: 1.1rem 1.3rem; }
+.faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); margin-top: .7rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2.5rem; color: var(--muted); font-size: .88rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/logo.png" alt="" width="30" height="30">Pace</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#tools">What it makes</a>
+      <a href="#faq">Questions</a>
+      <a class="btn btn-primary" href="#download">Download free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="hero-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline poster="assets/hero.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+    </div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">For churches and content creators</p>
+        <h1 style="margin-top:1rem">Convert sermons to <span class="hl">reels</span> in minutes.</h1>
+        <p class="sub">Your Sunday service becomes a week of content in minutes.</p>
+        <p class="lead">Paste your live stream link or upload the sermon. Pace finds the moments that move people, cuts them into captioned reels, quote cards and promos, and puts your brand on every one.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="hero-dl" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span id="hero-dl-label">Download Pace, it's free</span>
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Free forever</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No watermark</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Runs on your own laptop</span>
+        </div>
+      </div>
+      <div class="phones" aria-label="Three videos made with Pace">
+        <div class="phone"><video autoplay muted loop playsinline poster="assets/promo.jpg"><source src="assets/promo.mp4" type="video/mp4"></video></div>
+        <div class="phone"><video autoplay muted loop playsinline poster="assets/reel_sermon.jpg"><source src="assets/reel_sermon.mp4" type="video/mp4"></video></div>
+        <div class="phone"><video autoplay muted loop playsinline poster="assets/reel_creator.jpg"><source src="assets/reel_creator.mp4" type="video/mp4"></video></div>
+        <span class="tag t1">Event promo, <b>written for you</b></span>
+        <span class="tag t2">Creator reel, <b>reframed</b></span>
+        <span class="tag t3">Sermon reel, <b>captioned</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <div class="wrap">
+      <div class="switch" role="tablist" aria-label="Who is Pace for">
+        <button role="tab" id="tab-church" aria-selected="true" aria-controls="panel-church">I serve on a church media team</button>
+        <button role="tab" id="tab-creator" aria-selected="false" aria-controls="panel-creator">I'm a content creator</button>
+      </div>
+
+      <div class="story" role="tabpanel" id="panel-church" aria-labelledby="tab-church">
+        <div>
+          <p class="eyebrow">For churches</p>
+          <h2 style="margin-top:.8rem">The sermon took all week to prepare. It deserves more than one Sunday.</h2>
+          <p class="lead">Most of what's preached never reaches anyone beyond the room. The people who need it are on their phones on Tuesday. Pace takes the service you already recorded and turns it into the reels, quotes and promos that meet them there.</p>
+          <ul class="pains">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><strong>No editor on staff?</strong> Pace does the hours of scrubbing, cutting and captioning for you.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><strong>Clips that make sense.</strong> Pace cuts whole thoughts, never half a sentence.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><strong>Ready before the benediction.</strong> Paste your YouTube or Facebook live link and Pace finds clips and quotes while the service is still going.</span></li>
+          </ul>
+        </div>
+        <div class="stack"><img class="a" style="width:78%" src="assets/s/cliplist.webp" alt="Suggested clips from a Sunday service, two ticked as ready" width="1068" height="700" loading="lazy"><img class="b" style="width:66%;margin-top:34%" src="assets/s/quotes.webp" alt="Quotes Pace found in the sermon, with a quote card preview" width="1100" height="751" loading="lazy"></div>
+      </div>
+
+      <div class="story" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator" hidden>
+        <div>
+          <p class="eyebrow">For creators</p>
+          <h2 style="margin-top:.8rem">Film once. Post all week. Look like you have an editor.</h2>
+          <p class="lead">Drop in your podcast, vlog or livestream. Pace finds your best moments, reframes them for vertical, captions every word and matches the style of edits you love.</p>
+          <ul class="pains">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><strong>Copy any style.</strong> Show Pace an edit you like. It learns the transitions, light flares, captions and colour, then applies them to your clips.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><strong>Batch everything.</strong> Set up one clip, then apply it to all of them and render in one go.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><strong>Keep every dollar.</strong> No monthly plan, no credits, no logo stamped on your videos.</span></li>
+          </ul>
+        </div>
+        <div class="stack"><img class="a" style="width:66%" src="assets/s/preview_card.webp" alt="AutoCreate preview with word-by-word captions" width="1100" height="977" loading="lazy"><img class="b" style="width:40%;margin-top:10%" src="assets/s/insp_subtitles.webp" alt="Caption settings: font, size, words per caption, colours" width="840" height="1016" loading="lazy"><img class="c" style="width:88%;margin-top:66%" src="assets/s/actions.webp" alt="Render AutoCreate and Apply to all clips and render buttons" width="1100" height="148" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" id="week">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">One service, seven days</p>
+        <h2>Here's what one Sunday turns into.</h2>
+        <p class="lead">Every one of these came out of Pace. Upload Sunday's service and your posts for the week are ready by Sunday evening.</p>
+      </div>
+      <div class="days">
+        <div class="day sun"><span class="d">SUN</span><div class="tile"><div><strong>The service</strong><span>Live link or uploaded video</span></div></div><p class="what">You preach. Pace listens.</p></div>
+        <div class="day"><span class="d">MON</span><div class="tile"><video muted loop playsinline autoplay preload="none" poster="assets/reel_sermon.jpg"><source src="assets/reel_sermon.mp4" type="video/mp4"></video></div><p class="what">Captioned sermon reel</p></div>
+        <div class="day"><span class="d">TUE</span><div class="tile sq"><img src="assets/quote1.webp" alt="Quote card: Your breakthrough is closer than your doubt" loading="lazy"></div><p class="what">Quote card for the feed</p></div>
+        <div class="day"><span class="d">WED</span><div class="tile"><img src="assets/reel_sermon2.jpg" alt="Another captioned moment from the same sermon" loading="lazy"></div><p class="what">Midweek reel</p></div>
+        <div class="day"><span class="d">THU</span><div class="tile sq"><img src="assets/quote2.webp" alt="Quote card: Worship is not a warm-up. It's the war." loading="lazy"></div><p class="what">Carousel or story</p></div>
+        <div class="day"><span class="d">FRI</span><div class="tile"><video muted loop playsinline autoplay preload="none" poster="assets/promo.jpg"><source src="assets/promo.mp4" type="video/mp4"></video></div><p class="what">Promo for Sunday's event</p></div>
+        <div class="day"><span class="d">SAT</span><div class="tile"><img src="assets/promo_end.jpg" alt="Save the date card: Friday 12 December, 6PM" loading="lazy"></div><p class="what">Save-the-date story</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">How it works</p>
+        <h2>From the pulpit to their phones in four steps.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="copy">
+            <div class="num">1</div>
+            <h3>Paste your live link, or upload the sermon.</h3>
+            <p>Already streaming on YouTube or Facebook? Paste the link and Pace follows the service as it happens. Sending from OBS or vMix works too. Recorded it already? Just drop the video file in.</p>
+            <div class="chips"><span class="chip">YouTube Live</span><span class="chip">Facebook Live</span><span class="chip">OBS &amp; vMix</span><span class="chip">MP4, MOV, MKV</span></div>
+          </div>
+          <div class="stack"><img class="a" style="width:70%" src="assets/s/golive.webp" alt="Go live: paste a YouTube or Facebook live link" width="1100" height="796" loading="lazy"><img class="b" style="width:56%;margin-top:22%" src="assets/s/golive_obs.webp" alt="Go live: send the stream straight from OBS or vMix" width="1100" height="1175" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="copy">
+            <div class="num">2</div>
+            <h3>Pace listens and finds the moments.</h3>
+            <p>Every word is transcribed on your computer. Pace looks for complete thoughts that land on their own: the line people will screenshot, the story that makes them stop scrolling. Each suggestion shows where it starts and ends, and why it was picked.</p>
+            <div class="chips"><span class="chip">Whole thoughts, never half sentences</span><span class="chip">Quotes found too</span></div>
+          </div>
+          <div class="stack"><img class="a" style="width:72%" src="assets/s/cliplist.webp" alt="Suggested clips with tick boxes, start, end and score" width="1068" height="700" loading="lazy"><img class="b" style="width:50%;margin-top:14%" src="assets/s/review.webp" alt="Review and trim a clip, with why it was suggested" width="1100" height="1402" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="copy">
+            <div class="num">3</div>
+            <h3>Style one clip. Apply it to all of them.</h3>
+            <p>Pace reframes for vertical and keeps the speaker in shot. It captions every word with a highlight that follows the voice, cleans the audio and adds music. Get one clip right, then press <strong>Apply to all clips &amp; render</strong>.</p>
+            <div class="chips"><span class="chip">Speaker tracking</span><span class="chip">Word-by-word captions</span><span class="chip">Clean audio</span><span class="chip">Batch render</span></div>
+          </div>
+          <div class="stack"><img class="a" style="width:62%" src="assets/s/preview_card.webp" alt="Captioned vertical preview of the pastor" width="1100" height="977" loading="lazy"><img class="b" style="width:40%;margin-top:6%" src="assets/s/insp_video.webp" alt="Follow the active speaker and framing settings" width="840" height="1016" loading="lazy"><img class="c" style="width:40%;margin-top:46%;justify-self:end;margin-right:24%" src="assets/s/insp_audio.webp" alt="Clean speaker audio and music settings" width="840" height="1016" loading="lazy"></div>
+        </div>
+        <div class="step">
+          <div class="copy">
+            <div class="num">4</div>
+            <h3>Brand it, export it, post it.</h3>
+            <p>Add your logo, colours and closing card once and every clip gets them. Export for Reels, TikTok, Shorts, Stories or the feed, all at once.</p>
+            <div class="chips"><span class="chip">9:16</span><span class="chip">1:1</span><span class="chip">4:5</span><span class="chip">16:9</span></div>
+          </div>
+<div class="stack"><img class="a" style="width:42%" src="assets/s/insp_brand.webp" alt="Brand presets: logo, watermark, apply to all clips" width="840" height="1016" loading="lazy"><img class="c" style="width:42%;margin-top:12%" src="assets/s/insp_delivery.webp" alt="Export quality, resolution and codec" width="840" height="1016" loading="lazy"><img class="b" src="assets/reel_sermon2.jpg" alt="Finished captioned reel" width="540" height="960" loading="lazy" style="width:30%;margin-top:4%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Inside Pace</p>
+        <h2>Every screen, built for Sunday.</h2>
+        <p class="lead">No timeline to learn. Each step is one clear screen with plain controls.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/s/editwords.webp" alt="Edit words: fix any word the transcript misheard" width="1100" height="1039" loading="lazy"><figcaption><b>Edit words.</b> Fix a name or a Bible book once, and every caption updates.</figcaption></figure>
+        <figure><img src="assets/s/script.webp" alt="Promo script written by Pace" width="1030" height="682" loading="lazy"><figcaption><b>A copywriter on the team.</b> Promo Studio writes the script, then another version if you ask.</figcaption></figure>
+        <figure><img src="assets/s/quotes.webp" alt="Quotes found in the sermon" width="1100" height="751" loading="lazy"><figcaption><b>Quotes.</b> Tick the lines you like and make posters or a carousel.</figcaption></figure>
+        <figure><img src="assets/s/insp_color.webp" alt="Colour grade presets" width="840" height="1016" loading="lazy"><figcaption><b>Colour.</b> One-click grades, or fine-tune.</figcaption></figure>
+        <figure><img src="assets/s/golive_obs.webp" alt="Send from OBS or vMix" width="1100" height="1175" loading="lazy"><figcaption><b>Straight from OBS or vMix.</b> Add Pace as a second stream destination.</figcaption></figure>
+        <figure><img src="assets/s/insp_effects.webp" alt="Camera motion and effects" width="840" height="1016" loading="lazy"><figcaption><b>Motion.</b> Zooms and camera moves timed to the words.</figcaption></figure>
+        <figure><img src="assets/s/copyad.webp" alt="Copy an ad you love" width="1100" height="298" loading="lazy"><figcaption><b>Copy an ad.</b> Upload one you love and Pace rebuilds it with your media.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Everything in the box</p>
+        <h2>More than clips.</h2>
+      </div>
+      <div class="tools">
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 7v5l3 2"/></svg>
+          <h3>Go live with Pace</h3>
+          <p>Paste the live link before the service. Clips and quotes appear while the pastor is still preaching.</p>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+          <h3>Copy any edit's style</h3>
+          <p>Show Pace a video you love. It picks up the transitions, light flares, black-and-white moments, film look and colour grade, then applies them to your clips.</p>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg>
+          <h3>A copywriter built in</h3>
+          <p>Promo Studio writes the script for your event like a professional copywriter. Don't like it? Press "Write another version".</p>
+        </div>
+        <div class="tool wide">
+          <div style="display:grid;gap:.7rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 13h4v4H7z"/><path d="M13 15h4"/></svg>
+            <h3>Quote cards and carousels</h3>
+            <p>Pace pulls the most quotable lines out of the message and lays them out over a frame from the service, ready for the feed or as a swipeable carousel.</p>
+          </div>
+          <div class="pair"><img src="assets/quote1.webp" alt="Quote card example" loading="lazy"><img src="assets/quote2.webp" alt="Second quote card example" loading="lazy"></div>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <h3>Copy an ad you love</h3>
+          <p>Upload any ad and Pace rebuilds it shot for shot, with the same rhythm, lettering and text motion, using your photos, videos and words.</p>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7v10M4 10v4M16 7v10M20 10v4"/></svg>
+          <h3>Sound that's ready to post</h3>
+          <p>Clean up echo and background noise, balance the voice, and add Pace Original music that's free to post.</p>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M3 12h18"/></svg>
+          <h3>Your brand on everything</h3>
+          <p>Save your logo, fonts and outro as a preset. One click puts them on every clip in the project.</p>
+        </div>
+        <div class="tool">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+          <h3>Clean Cut</h3>
+          <p>Removes the "um"s, false starts and long pauses, so every clip sounds tight and confident.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="free">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Why free?</p>
+        <h2 style="margin-top:.8rem">The message should travel. Your budget shouldn't decide how far.</h2>
+        <p class="lead" style="margin-top:1.2rem">Pace runs on your computer, not on rented servers, so there's nothing to charge you for. No subscription, no credits, no watermark. Your videos stay on your laptop.</p>
+      </div>
+      <div class="ledger" role="table" aria-label="Pace compared with typical online clip tools">
+        <div role="row"><span role="columnheader"></span><span role="columnheader">Pace</span><span role="columnheader">Typical clip apps</span></div>
+        <div role="row"><span role="cell">Price</span><span class="us" role="cell">Free</span><span class="them" role="cell">Monthly plan</span></div>
+        <div role="row"><span role="cell">Watermark</span><span class="us" role="cell">Never</span><span class="them" role="cell">On free videos</span></div>
+        <div role="row"><span role="cell">Minutes per month</span><span class="us" role="cell">Unlimited</span><span class="them" role="cell">Capped by credits</span></div>
+        <div role="row"><span role="cell">Where your video goes</span><span class="us" role="cell">Stays on your laptop</span><span class="them" role="cell">Uploaded to their servers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="dl-card">
+        <div style="display:grid;gap:1rem">
+          <p class="eyebrow">Download</p>
+          <h2>Start with this Sunday's sermon.</h2>
+          <p class="lead">Install Pace, open last week's service, and see your first reels in minutes.</p>
+        </div>
+        <div class="platforms" id="platforms">
+          <a class="plat" data-os="mac-arm" href="#download"><em data-badge hidden>Your computer</em><strong>Mac, Apple Silicon</strong><span>M1, M2, M3, M4 · about 600 MB</span></a>
+          <a class="plat" data-os="mac-intel" href="#download"><em data-badge hidden>Your computer</em><strong>Mac, Intel</strong><span>Older Macs · about 800 MB</span></a>
+          <a class="plat" data-os="windows" href="#download"><em data-badge hidden>Your computer</em><strong>Windows</strong><span>Windows 10 and 11 · about 600 MB</span></a>
+          <a class="plat" data-os="linux" href="#download"><em data-badge hidden>Your computer</em><strong>Linux</strong><span>Ubuntu 22.04 and newer</span></a>
+        </div>
+        <div class="small-print">
+          <span>Works on ordinary laptops. 8 GB of memory or more is best.</span>
+          <span>Not sure which Mac you have? Apple menu → About This Mac. "Chip: Apple M…" means Apple Silicon.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Questions</p><h2>Good questions.</h2></div>
+      <div class="faq">
+        <details><summary>Is it really free?</summary><p>Yes. Pace runs on your own computer, so there are no server costs to pass on to you. There's no trial and no watermark.</p></details>
+        <details><summary>Do I need to be good at editing?</summary><p>No. Pace finds the clips, frames them, captions them and brands them. You review and press render. If you want control, every caption word, crop and colour can be adjusted.</p></details>
+        <details><summary>Can it follow our service while we're live?</summary><p>Yes. Paste your YouTube or Facebook live link, even your channel's /live link before you start, and Pace begins the moment you go live. You can also send the stream straight from OBS or vMix.</p></details>
+        <details><summary>Can I upload a sermon we've already recorded?</summary><p>Yes. Drop in any MP4, MOV or MKV file, a full service or just the message, and Pace takes it from there.</p></details>
+        <details><summary>Does my video get uploaded anywhere?</summary><p>No. Transcription, clip finding and rendering all happen on your computer. Your services stay with you.</p></details>
+        <details><summary>Will it run on our church laptop?</summary><p>Pace is built for ordinary laptops. A recent computer with 8 GB of memory works well. More memory and a newer processor make long services faster.</p></details>
+        <details><summary>What about music?</summary><p>Pace comes with Pace Original tracks you're free to post. You can also add your own music if you have the rights to use it.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Pace Video Studio</span>
+    <span>Example footage: Pexels (free licence). Clips, captions, quotes and promos on this page were made with Pace.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Where the installers live. Fill in once the public releases page exists.
+  var RELEASES = "";
+  var FILES = { "mac-arm": "Pace-macOS-AppleSilicon.dmg", "mac-intel": "Pace-macOS-Intel.dmg", "windows": "Pace-Windows-Setup.exe", "linux": "Pace-Linux-x86_64.AppImage" };
+  var NAMES = { "mac-arm": "Mac", "mac-intel": "Mac", "windows": "Windows", "linux": "Linux" };
+
+  var cards = document.querySelectorAll("#platforms .plat");
+  cards.forEach(function (a) {
+    if (RELEASES) a.href = RELEASES + FILES[a.dataset.os];
+  });
+
+  function detect() {
+    var ua = navigator.userAgent || "";
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/Win/i.test(plat) || /Windows/i.test(ua)) return "windows";
+    if (/Linux/i.test(plat) && !/Android/i.test(ua)) return "linux";
+    if (/Mac/i.test(plat) || /Macintosh/i.test(ua)) {
+      // Apple Silicon reports itself through WebGL's renderer in most browsers.
+      try {
+        var gl = document.createElement("canvas").getContext("webgl");
+        var dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+        var r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "";
+        if (/Intel/i.test(r)) return "mac-intel";
+      } catch (e) {}
+      return "mac-arm";
+    }
+    return "";
+  }
+  var os = detect();
+  if (os) {
+    var mine = document.querySelector('#platforms .plat[data-os="' + os + '"]');
+    if (mine) {
+      mine.classList.add("me");
+      var badge = mine.querySelector("[data-badge]"); if (badge) badge.hidden = false;
+      var hero = document.getElementById("hero-dl");
+      document.getElementById("hero-dl-label").textContent = "Download for " + NAMES[os] + ", free";
+      if (RELEASES) hero.href = mine.href;
+    }
+  }
+
+  // Church / creator switch
+  var tabs = document.querySelectorAll('.switch [role="tab"]');
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (o) {
+        var on = o === t;
+        o.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
+  });
+
+  // Play videos only while they're on screen (saves battery and data on phones).
+  if ("IntersectionObserver" in window) {
+    var vids = document.querySelectorAll("video");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { rootMargin: "120px" });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+})();
+</script>
+</body>
+</html>
