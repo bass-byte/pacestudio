@@ -114,8 +114,30 @@ p { margin: 0; }
 section { padding-block: clamp(4rem, 9vw, 7rem); }
 .head { display: grid; gap: 1rem; max-width: 760px; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 
+/* Audience switch: big and obvious in the hero, compact in the top bar, always in sync. */
+.aud { display: grid; gap: .55rem; justify-items: start; }
+.aud-label { font: 700 .8rem/1 var(--display); font-stretch: 118%; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.aud-pills { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(19,16,33,.85); border: 1.5px solid var(--violet); box-shadow: 0 0 0 4px rgba(139,92,246,.16), 0 18px 40px -18px rgba(139,92,246,.7); }
+.aud button { display: inline-flex; align-items: center; gap: .55rem; font: 800 1.05rem/1 var(--body); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: .95rem 1.35rem; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
+.aud button svg { width: 20px; height: 20px; }
+.aud button:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.aud button[aria-pressed="true"] { background: var(--brand); color: #fff; box-shadow: 0 8px 22px -8px rgba(236,72,153,.8); }
+.aud-mini .aud-pills { padding: 3px; gap: 2px; border-width: 1px; box-shadow: none; }
+.aud-mini button { font-size: .85rem; padding: .55rem .8rem; gap: .35rem; }
+.aud-mini button svg { width: 15px; height: 15px; }
+.hero .aud { margin-bottom: 1.6rem; }
+@media (max-width: 520px) { .aud-big button { font-size: .95rem; padding: .85rem 1rem; } .top .btn-primary { display: none; } .logo span { display: none; } }
 /* Audience switch */
 .who { border-top: 1px solid var(--line); }
+.both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.both .side { border-radius: 22px; padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--night-2); border: 1px solid var(--line); display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.both .side.on { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet) inset; }
+.both h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.both ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; color: var(--muted); }
+.both li::before { content: "✓"; color: var(--gold); font-weight: 800; margin-right: .55rem; }
+.both .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.both .pair video, .both .pair img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #000; }
+@media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); } }
 .switch { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--night-2); border: 1px solid var(--line); gap: 4px; margin-bottom: 2rem; flex-wrap: wrap; }
 .switch button { font: 700 .98rem/1 var(--body); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: .85rem 1.3rem; cursor: pointer; }
 .switch button[aria-selected="true"] { background: var(--brand); color: #fff; }
@@ -226,7 +248,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="assets/logo.png" alt="" width="30" height="30">Pace</a>
+    <a class="logo" href="#top"><img src="assets/logo.png" alt="" width="30" height="30"><span>Pace</span></a>
+    <div class="aud aud-mini" role="group" aria-label="Show Pace for churches or content creators"><div class="aud-pills"><button type="button" data-aud-set="church" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M3 21h18"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Church</span></button><button type="button" data-aud-set="creator" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg><span>Creator</span></button></div></div>
     <nav>
       <a href="#how">How it works</a>
       <a href="#tools">What it makes</a>
@@ -243,10 +266,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
     <div class="wrap">
       <div>
-        <p class="eyebrow">For churches and content creators</p>
-        <h1 style="margin-top:1rem">Convert sermons to <span class="hl">reels</span> in minutes.</h1>
-        <p class="sub">Your Sunday service becomes a week of content in minutes.</p>
-        <p class="lead">Paste your live stream link or upload the sermon. Pace finds the moments that move people, cuts them into captioned reels, quote cards and promos, and puts your brand on every one.</p>
+        <div class="aud aud-big" role="group" aria-label="Show Pace for churches or content creators"><span class="aud-label">Show me Pace for</span><div class="aud-pills"><button type="button" data-aud-set="church" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M3 21h18"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Churches</span></button><button type="button" data-aud-set="creator" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg><span>Content creators</span></button></div></div>
+        <div data-aud="church">
+          <h1>Convert sermons to <span class="hl">reels</span> in minutes.</h1>
+          <p class="sub">Your Sunday service becomes a week of content in minutes.</p>
+          <p class="lead">Paste your live stream link or upload the sermon. Pace finds the moments that move people, cuts them into captioned reels, quote cards and promos, and puts your brand on every one.</p>
+        </div>
+        <div data-aud="creator" hidden>
+          <h1>Turn your videos into <span class="hl">reels</span> in minutes.</h1>
+          <p class="sub">One video becomes a week of content in minutes.</p>
+          <p class="lead">Drop in your podcast, vlog, livestream or class. Pace finds the moments people share, cuts them into captioned reels, quote cards and promos, and puts your brand on every one.</p>
+        </div>
         <div class="cta-row">
           <a class="btn btn-primary" id="hero-dl" href="#download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -260,7 +290,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Runs on your own laptop</span>
         </div>
       </div>
-      <div class="phones" aria-label="Three videos made with Pace">
+      <div class="phones" data-aud="church" aria-label="Three videos made with Pace">
         <div class="phone"><video autoplay muted loop playsinline poster="assets/promo.jpg"><source src="assets/promo.mp4" type="video/mp4"></video></div>
         <div class="phone"><video autoplay muted loop playsinline poster="assets/reel_sermon.jpg"><source src="assets/reel_sermon.mp4" type="video/mp4"></video></div>
         <div class="phone"><video autoplay muted loop playsinline poster="assets/reel_creator.jpg"><source src="assets/reel_creator.mp4" type="video/mp4"></video></div>
@@ -268,17 +298,21 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="tag t2">Creator reel, <b>reframed</b></span>
         <span class="tag t3">Sermon reel, <b>captioned</b></span>
       </div>
+      <div class="phones" data-aud="creator" hidden aria-label="Three creator videos made with Pace">
+        <div class="phone"><video autoplay muted loop playsinline poster="assets/promo_creator.jpg"><source src="assets/promo_creator.mp4" type="video/mp4"></video></div>
+        <div class="phone"><video autoplay muted loop playsinline poster="assets/reel_creator2.jpg"><source src="assets/reel_creator2.mp4" type="video/mp4"></video></div>
+        <div class="phone"><video autoplay muted loop playsinline poster="assets/reel_creator.jpg"><source src="assets/reel_creator.mp4" type="video/mp4"></video></div>
+        <span class="tag t1">Podcast promo, <b>written for you</b></span>
+        <span class="tag t2">Vlog clip, <b>reframed</b></span>
+        <span class="tag t3">Creator reel, <b>captioned</b></span>
+      </div>
     </div>
   </section>
 
   <section class="who" id="who">
     <div class="wrap">
-      <div class="switch" role="tablist" aria-label="Who is Pace for">
-        <button role="tab" id="tab-church" aria-selected="true" aria-controls="panel-church">I serve on a church media team</button>
-        <button role="tab" id="tab-creator" aria-selected="false" aria-controls="panel-creator">I'm a content creator</button>
-      </div>
 
-      <div class="story" role="tabpanel" id="panel-church" aria-labelledby="tab-church">
+      <div class="story" id="panel-church" data-aud="church">
         <div>
           <p class="eyebrow">For churches</p>
           <h2 style="margin-top:.8rem">The sermon took all week to prepare. It deserves more than one Sunday.</h2>
@@ -292,7 +326,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="stack"><img class="a" style="width:78%" src="assets/s/cliplist.webp" alt="Suggested clips from a Sunday service, two ticked as ready" width="1068" height="700" loading="lazy"><img class="b" style="width:66%;margin-top:34%" src="assets/s/quotes.webp" alt="Quotes Pace found in the sermon, with a quote card preview" width="1100" height="751" loading="lazy"></div>
       </div>
 
-      <div class="story" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator" hidden>
+      <div class="story" id="panel-creator" data-aud="creator" hidden>
         <div>
           <p class="eyebrow">For creators</p>
           <h2 style="margin-top:.8rem">Film once. Post all week. Look like you have an editor.</h2>
@@ -310,6 +344,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   <section class="week" id="week">
     <div class="wrap">
+      <div data-aud="church">
       <div class="head">
         <p class="eyebrow">One service, seven days</p>
         <h2>Here's what one Sunday turns into.</h2>
@@ -324,6 +359,56 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="day"><span class="d">FRI</span><div class="tile"><video muted loop playsinline autoplay preload="none" poster="assets/promo.jpg"><source src="assets/promo.mp4" type="video/mp4"></video></div><p class="what">Promo for Sunday's event</p></div>
         <div class="day"><span class="d">SAT</span><div class="tile"><img src="assets/promo_end.jpg" alt="Save the date card: Friday 12 December, 6PM" loading="lazy"></div><p class="what">Save-the-date story</p></div>
       </div>
+      </div>
+      <div data-aud="creator" hidden>
+      <div class="head">
+        <p class="eyebrow">One video, seven days</p>
+        <h2>Here's what one video turns into.</h2>
+        <p class="lead">Every one of these came out of Pace. Upload one episode or vlog and your posts for the week are ready the same day.</p>
+      </div>
+      <div class="days">
+        <div class="day sun"><span class="d">SUN</span><div class="tile"><div><strong>Your video</strong><span>Podcast, vlog, class or livestream</span></div></div><p class="what">You record. Pace listens.</p></div>
+        <div class="day"><span class="d">MON</span><div class="tile"><video muted loop playsinline autoplay preload="none" poster="assets/reel_creator2.jpg"><source src="assets/reel_creator2.mp4" type="video/mp4"></video></div><p class="what">Captioned reel</p></div>
+        <div class="day"><span class="d">TUE</span><div class="tile sq"><img src="assets/quote3.webp" alt="Quote card: Consistency beats perfection. Every single time." loading="lazy"></div><p class="what">Quote card for the feed</p></div>
+        <div class="day"><span class="d">WED</span><div class="tile"><video muted loop playsinline autoplay preload="none" poster="assets/reel_creator.jpg"><source src="assets/reel_creator.mp4" type="video/mp4"></video></div><p class="what">Second reel, new style</p></div>
+        <div class="day"><span class="d">THU</span><div class="tile sq"><img src="assets/quote4.webp" alt="Quote card: Post it anyway. Done beats perfect." loading="lazy"></div><p class="what">Carousel or story</p></div>
+        <div class="day"><span class="d">FRI</span><div class="tile"><video muted loop playsinline autoplay preload="none" poster="assets/promo_creator.jpg"><source src="assets/promo_creator.mp4" type="video/mp4"></video></div><p class="what">Promo for the next episode</p></div>
+        <div class="day"><span class="d">SAT</span><div class="tile"><img src="assets/reel_creator2b.jpg" alt="Another captioned moment from the same video" loading="lazy"></div><p class="what">Weekend clip</p></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="both" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Two kinds of storytellers</p>
+        <h2>Built for the pulpit and the podcast.</h2>
+      </div>
+      <div class="both">
+        <div class="side" data-side="church">
+          <h3>For churches</h3>
+          <ul>
+            <li>Clips and quotes while the service is still live</li>
+            <li>Sermon reels with word-by-word captions</li>
+            <li>Event promos written for you</li>
+            <li>Your church's logo on every post</li>
+          </ul>
+          <div class="pair"><video muted loop playsinline autoplay preload="none" poster="assets/reel_sermon.jpg"><source src="assets/reel_sermon.mp4" type="video/mp4"></video><img src="assets/quote1.webp" alt="Church quote card" loading="lazy" style="object-fit:contain;background:#0d0b14"></div>
+          <button type="button" class="btn btn-ghost" data-aud-set="church">See Pace for churches</button>
+        </div>
+        <div class="side" data-side="creator">
+          <h3>For content creators</h3>
+          <ul>
+            <li>A month of shorts from one podcast or vlog</li>
+            <li>Copy the style of an edit you love</li>
+            <li>Promos for episodes, launches and products</li>
+            <li>No watermark, no credits, no monthly plan</li>
+          </ul>
+          <div class="pair"><video muted loop playsinline autoplay preload="none" poster="assets/promo_creator.jpg"><source src="assets/promo_creator.mp4" type="video/mp4"></video><video muted loop playsinline autoplay preload="none" poster="assets/reel_creator2.jpg"><source src="assets/reel_creator2.mp4" type="video/mp4"></video></div>
+          <button type="button" class="btn btn-ghost" data-aud-set="creator">See Pace for creators</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -331,14 +416,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">How it works</p>
-        <h2>From the pulpit to their phones in four steps.</h2>
+        <h2 data-aud="church">From the pulpit to their phones in four steps.</h2><h2 data-aud="creator" hidden>From one recording to every feed in four steps.</h2>
       </div>
       <div class="steps">
         <div class="step">
           <div class="copy">
             <div class="num">1</div>
-            <h3>Paste your live link, or upload the sermon.</h3>
-            <p>Already streaming on YouTube or Facebook? Paste the link and Pace follows the service as it happens. Sending from OBS or vMix works too. Recorded it already? Just drop the video file in.</p>
+            <h3 data-aud="church">Paste your live link, or upload the sermon.</h3><h3 data-aud="creator" hidden>Upload your video, or paste your live link.</h3>
+            <p data-aud="church">Already streaming on YouTube or Facebook? Paste the link and Pace follows the service as it happens. Sending from OBS or vMix works too. Recorded it already? Just drop the video file in.</p><p data-aud="creator" hidden>Drop in a podcast episode, vlog, interview or class. Going live on YouTube or Facebook? Paste the link and Pace clips the stream as it happens, or send it straight from OBS.</p>
             <div class="chips"><span class="chip">YouTube Live</span><span class="chip">Facebook Live</span><span class="chip">OBS &amp; vMix</span><span class="chip">MP4, MOV, MKV</span></div>
           </div>
           <div class="stack"><img class="a" style="width:70%" src="assets/s/golive.webp" alt="Go live: paste a YouTube or Facebook live link" width="1100" height="796" loading="lazy"><img class="b" style="width:56%;margin-top:22%" src="assets/s/golive_obs.webp" alt="Go live: send the stream straight from OBS or vMix" width="1100" height="1175" loading="lazy"></div>
@@ -378,7 +463,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Inside Pace</p>
-        <h2>Every screen, built for Sunday.</h2>
+        <h2 data-aud="church">Every screen, built for Sunday.</h2><h2 data-aud="creator" hidden>Every screen, built for busy creators.</h2>
         <p class="lead">No timeline to learn. Each step is one clear screen with plain controls.</p>
       </div>
       <div class="gallery">
@@ -469,8 +554,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="dl-card">
         <div style="display:grid;gap:1rem">
           <p class="eyebrow">Download</p>
-          <h2>Start with this Sunday's sermon.</h2>
-          <p class="lead">Install Pace, open last week's service, and see your first reels in minutes.</p>
+          <h2 data-aud="church">Start with this Sunday's sermon.</h2><h2 data-aud="creator" hidden>Start with your last video.</h2>
+          <p class="lead" data-aud="church">Install Pace, open last week's service, and see your first reels in minutes.</p><p class="lead" data-aud="creator" hidden>Install Pace, open your last episode or vlog, and see your first reels in minutes.</p>
         </div>
         <div class="platforms" id="platforms">
           <a class="plat" data-os="mac-arm" href="#download"><em data-badge hidden>Your computer</em><strong>Mac, Apple Silicon</strong><span>M1, M2, M3, M4 · about 600 MB</span></a>
@@ -492,10 +577,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="faq">
         <details><summary>Is it really free?</summary><p>Yes. Pace runs on your own computer, so there are no server costs to pass on to you. There's no trial and no watermark.</p></details>
         <details><summary>Do I need to be good at editing?</summary><p>No. Pace finds the clips, frames them, captions them and brands them. You review and press render. If you want control, every caption word, crop and colour can be adjusted.</p></details>
-        <details><summary>Can it follow our service while we're live?</summary><p>Yes. Paste your YouTube or Facebook live link, even your channel's /live link before you start, and Pace begins the moment you go live. You can also send the stream straight from OBS or vMix.</p></details>
-        <details><summary>Can I upload a sermon we've already recorded?</summary><p>Yes. Drop in any MP4, MOV or MKV file, a full service or just the message, and Pace takes it from there.</p></details>
+        <details data-aud="church"><summary>Can it follow our service while we're live?</summary><p>Yes. Paste your YouTube or Facebook live link, even your channel's /live link before you start, and Pace begins the moment you go live. You can also send the stream straight from OBS or vMix.</p></details>
+        <details data-aud="church"><summary>Can I upload a sermon we've already recorded?</summary><p>Yes. Drop in any MP4, MOV or MKV file, a full service or just the message, and Pace takes it from there.</p></details>
         <details><summary>Does my video get uploaded anywhere?</summary><p>No. Transcription, clip finding and rendering all happen on your computer. Your services stay with you.</p></details>
-        <details><summary>Will it run on our church laptop?</summary><p>Pace is built for ordinary laptops. A recent computer with 8 GB of memory works well. More memory and a newer processor make long services faster.</p></details>
+        <details data-aud="church"><summary>Will it run on our church laptop?</summary><p>Pace is built for ordinary laptops. A recent computer with 8 GB of memory works well. More memory and a newer processor make long services faster.</p></details>
+        <details data-aud="creator" hidden><summary>What kinds of videos work?</summary><p>Podcasts, vlogs, interviews, classes, livestreams, talks: anything where people speak. Drop in an MP4, MOV or MKV file and Pace finds the moments worth posting.</p></details>
+        <details data-aud="creator" hidden><summary>Can it clip my livestream while I'm live?</summary><p>Yes. Paste your YouTube or Facebook live link, or send the stream from OBS, and clips appear while you're still streaming.</p></details>
+        <details data-aud="creator" hidden><summary>Can it make promos for my business or launch?</summary><p>Yes. Promo Studio writes the script, picks the music and animates your photos and videos for an episode, product launch, event or app. You can also upload an ad you love and Pace rebuilds its style with your media.</p></details>
+        <details data-aud="creator" hidden><summary>Will it run on my laptop?</summary><p>Pace is built for ordinary laptops. A recent computer with 8 GB of memory works well.</p></details>
         <details><summary>What about music?</summary><p>Pace comes with Pace Original tracks you're free to post. You can also add your own music if you have the rights to use it.</p></details>
       </div>
     </div>
@@ -550,17 +639,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     }
   }
 
-  // Church / creator switch
-  var tabs = document.querySelectorAll('.switch [role="tab"]');
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      tabs.forEach(function (o) {
-        var on = o === t;
-        o.setAttribute("aria-selected", on ? "true" : "false");
-        document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
-      });
+  // Church / creator switch: changes the whole page, remembered, and linkable (#creators, #churches).
+  var LABEL_CH = "Download Pace, it's free", LABEL_CR = "Download Pace, it's free";
+  function setAud(aud, scroll) {
+    document.querySelectorAll("[data-aud]").forEach(function (el) { el.hidden = el.getAttribute("data-aud") !== aud; });
+    document.querySelectorAll("[data-aud-set]").forEach(function (b) {
+      if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", b.getAttribute("data-aud-set") === aud ? "true" : "false");
     });
+    document.querySelectorAll(".both .side").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-side") === aud); });
+    try { localStorage.setItem("pace-audience", aud); } catch (e) {}
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-aud-set]").forEach(function (b) {
+    b.addEventListener("click", function () { setAud(b.getAttribute("data-aud-set"), !b.hasAttribute("aria-pressed")); });
   });
+  var start = "church";
+  try { start = localStorage.getItem("pace-audience") || start; } catch (e) {}
+  if (/creator/i.test(location.hash)) start = "creator";
+  if (/church/i.test(location.hash)) start = "church";
+  setAud(start, false);
 
   // Play videos only while they're on screen (saves battery and data on phones).
   if ("IntersectionObserver" in window) {
