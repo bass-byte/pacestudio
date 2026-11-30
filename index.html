@@ -625,13 +625,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <script>
 (function () {
   // Where the installers live. Fill in once the public releases page exists.
-  var RELEASES = "";
+  var RELEASES = "https://github.com/bass-byte/pacestudio/releases/latest/download/";
+  var READY = { "mac-arm": true, "mac-intel": true, "windows": false, "linux": false };   // installers uploaded so far
   var FILES = { "mac-arm": "Pace-macOS-AppleSilicon.dmg", "mac-intel": "Pace-macOS-Intel.dmg", "windows": "Pace-Windows-Setup.exe", "linux": "Pace-Linux-x86_64.AppImage" };
   var NAMES = { "mac-arm": "Mac", "mac-intel": "Mac", "windows": "Windows", "linux": "Linux" };
 
   var cards = document.querySelectorAll("#platforms .plat");
   cards.forEach(function (a) {
-    if (RELEASES) a.href = RELEASES + FILES[a.dataset.os];
+    if (RELEASES && READY[a.dataset.os]) { a.href = RELEASES + FILES[a.dataset.os]; a.setAttribute("download", ""); }
+    else { var sp = a.querySelector("span"); if (sp) sp.textContent = "Coming soon"; a.style.opacity = ".6"; a.addEventListener("click", function (e) { e.preventDefault(); }); }
   });
 
   function detect() {
@@ -659,7 +661,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var badge = mine.querySelector("[data-badge]"); if (badge) badge.hidden = false;
       var hero = document.getElementById("hero-dl");
       document.getElementById("hero-dl-label").textContent = "Download for " + NAMES[os] + ", free";
-      if (RELEASES) hero.href = mine.href;
+      if (RELEASES && READY[os]) hero.href = mine.href;
     }
   }
 
