@@ -155,6 +155,10 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 .stack .a { justify-self: start; align-self: start; }
 .stack .b { justify-self: end; align-self: start; }
 .stack .c { justify-self: center; align-self: start; }
+.ready-list { margin: 1.4rem 0 0; padding-left: 1.3rem; display: grid; gap: .7rem; color: var(--muted); max-width: 52ch; }
+.ready-list li::marker { color: var(--gold); font-weight: 800; }
+.ready-list b { color: var(--text); }
+#ready .stack > img { height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--night-2); box-shadow: 0 30px 70px -30px rgba(0,0,0,.85), 0 20px 60px -40px rgba(139,92,246,.6); }
 .gallery { columns: 3 280px; column-gap: 18px; }
 .gallery figure { break-inside: avoid; margin: 0 0 18px; display: grid; gap: .6rem; }
 .gallery img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--night-2); }
@@ -275,7 +279,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div data-aud="creator" hidden>
           <h1>Turn your videos into <span class="hl">reels</span> in minutes.</h1>
           <p class="sub">One video becomes a week of content in minutes.</p>
-          <p class="lead">Drop in your podcast, vlog, livestream or class. Pace finds the moments people share, cuts them into captioned reels, quote cards and promos, and puts your brand on every one.</p>
+          <p class="lead">Drop in your podcast, vlog, livestream or class and Pace finds the moments people share. Already edited? Upload the finished video and Pace removes the stutters and applies your template.</p>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" id="hero-dl" href="#download">
@@ -401,6 +405,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>For content creators</h3>
           <ul>
             <li>A month of shorts from one podcast or vlog</li>
+            <li>Upload a finished video: Pace cuts the "um"s and applies your template</li>
             <li>Copy the style of an edit you love</li>
             <li>Promos for episodes, launches and products</li>
             <li>No watermark, no credits, no monthly plan</li>
@@ -408,6 +413,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="pair"><video muted loop playsinline autoplay preload="none" poster="assets/promo_creator.jpg"><source src="assets/promo_creator.mp4" type="video/mp4"></video><video muted loop playsinline autoplay preload="none" poster="assets/reel_creator2.jpg"><source src="assets/reel_creator2.mp4" type="video/mp4"></video></div>
           <button type="button" class="btn btn-ghost" data-aud-set="creator">See Pace for creators</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ready" data-aud="creator" hidden style="padding-top:0">
+    <div class="wrap">
+      <div class="step">
+        <div class="copy">
+          <p class="eyebrow">Already edited your video?</p>
+          <h2 style="margin-top:.8rem;font-size:clamp(1.9rem,4vw,3rem)">Skip the clip hunt. Just make it look pro.</h2>
+          <p style="color:var(--muted);margin-top:1rem;max-width:52ch">Got a finished video, a talking-head, a tutorial or an ad? Upload it straight to the AI Editor. Pace doesn't cut it into clips. It cleans it up and styles it.</p>
+          <ol class="ready-list">
+            <li><b>Upload your video</b> in the AI Editor.</li>
+            <li><b>Clean Cut</b> takes out stutters, "um"s, false starts and long pauses. You can review every cut.</li>
+            <li><b>Pick a template</b>, or upload an edit you love and Pace learns its style.</li>
+            <li><b>Pace applies it:</b> captions, music, transitions, light flares, black-and-white moments and colour.</li>
+          </ol>
+        </div>
+        <div class="stack"><img src="assets/s/ed_style.webp" alt="Pick a style: drop a reference video or choose a template" width="1100" height="607" loading="lazy" style="grid-area:1/1;width:86%;justify-self:end;margin-top:20%"><img src="assets/s/ed_upload.webp" alt="Upload your own video to the AI Editor" width="1100" height="110" loading="lazy" style="grid-area:1/1;width:80%;justify-self:start"><img src="assets/s/ed_cleancut.webp" alt="Clean Cut: take out stutters, ums, false starts and long pauses" width="1100" height="107" loading="lazy" style="grid-area:1/1;width:84%;justify-self:start;margin-top:11%"></div>
       </div>
     </div>
   </section>
