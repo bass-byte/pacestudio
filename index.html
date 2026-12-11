@@ -234,6 +234,14 @@ section { padding-block: clamp(4rem, 9vw, 7rem); }
 .plat em { font-style: normal; font: 700 .7rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
 .small-print { color: var(--muted); font-size: .9rem; display: grid; gap: .35rem; }
 @media (max-width: 860px) { .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mac-help { border: 1px solid var(--gold); border-radius: 18px; background: rgba(11,9,18,.7); padding: 1.3rem 1.4rem; display: grid; gap: .9rem; }
+.mac-help h3 { font-size: 1.15rem; }
+.mac-help p { color: var(--muted); font-size: .92rem; }
+.mac-help ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .55rem; }
+.mac-help li { line-height: 1.45; }
+.mac-help b { color: var(--gold); font-weight: 700; }
+.mac-help code { font-size: .82rem; background: rgba(255,255,255,.08); padding: .1rem .35rem; border-radius: 6px; word-break: break-all; }
+.mac-help .x { justify-self: start; background: none; border: 1px solid var(--line); color: inherit; border-radius: 999px; padding: .35rem .9rem; cursor: pointer; font: inherit; font-size: .85rem; }
 @media (max-width: 420px) { .platforms { grid-template-columns: minmax(0, 1fr); } }
 
 /* FAQ */
@@ -582,10 +590,22 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p class="lead" data-aud="church">Install Pace, open last week's service, and see your first reels in minutes.</p><p class="lead" data-aud="creator" hidden>Install Pace, open your last episode or vlog, and see your first reels in minutes.</p>
         </div>
         <div class="platforms" id="platforms">
-          <a class="plat" data-os="mac-arm" href="#download"><em data-badge hidden>Your computer</em><strong>Mac, Apple Silicon</strong><span>M1, M2, M3, M4 · about 600 MB</span></a>
+          <a class="plat" data-os="mac-arm" href="#download"><em data-badge hidden>Your computer</em><strong>Mac, Apple Silicon</strong><span>M1 to M5 · about 600 MB</span></a>
           <a class="plat" data-os="mac-intel" href="#download"><em data-badge hidden>Your computer</em><strong>Mac, Intel</strong><span>Older Macs · about 800 MB</span></a>
           <a class="plat" data-os="windows" href="#download"><em data-badge hidden>Your computer</em><strong>Windows</strong><span>Windows 10 and 11 · about 600 MB</span></a>
           <a class="plat" data-os="linux" href="#download"><em data-badge hidden>Your computer</em><strong>Linux</strong><span>Ubuntu 22.04 and newer</span></a>
+        </div>
+        <div class="mac-help" id="mac-help" hidden>
+          <h3>On a Mac? One extra step the first time you open Pace</h3>
+          <p>Your Mac will say it couldn't verify Pace. That's because Pace isn't registered with Apple's paid developer program yet, not because anything is wrong. You only do this once.</p>
+          <ol>
+            <li>Open the file you downloaded and drag <b>Pace</b> into <b>Applications</b>.</li>
+            <li>Open Pace from Applications. When your Mac says "Pace" Not Opened, click <b>Done</b>.</li>
+            <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down to Security and click <b>Open Anyway</b> next to Pace.</li>
+            <li>Click <b>Open Anyway</b> again and type your Mac password. Pace opens, and from now on it opens normally.</li>
+          </ol>
+          <p>Comfortable with Terminal? This does the same in one go: <code>xattr -dr com.apple.quarantine /Applications/Pace.app</code></p>
+          <button type="button" class="x" id="mac-help-close">Got it</button>
         </div>
         <div class="small-print">
           <span>Works on ordinary laptops. 8 GB of memory or more is best.</span>
@@ -609,6 +629,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <details data-aud="creator" hidden><summary>Can it clip my livestream while I'm live?</summary><p>Yes. Paste your YouTube or Facebook live link, or send the stream from OBS, and clips appear while you're still streaming.</p></details>
         <details data-aud="creator" hidden><summary>Can it make promos for my business or launch?</summary><p>Yes. Promo Studio writes the script, picks the music and animates your photos and videos for an episode, product launch, event or app. You can also upload an ad you love and Pace rebuilds its style with your media.</p></details>
         <details data-aud="creator" hidden><summary>Will it run on my laptop?</summary><p>Pace is built for ordinary laptops. A recent computer with 8 GB of memory works well.</p></details>
+        <details id="mac-faq"><summary>My Mac says "Pace" Not Opened. What do I do?</summary><p>Click Done, then open System Settings → Privacy &amp; Security, scroll down to Security and click Open Anyway next to Pace. Click Open Anyway again and type your Mac password. You only do this once. Your Mac asks because Pace isn't registered with Apple's paid developer program yet, not because anything is wrong.</p></details>
         <details><summary>What about music?</summary><p>Pace comes with Pace Original tracks you're free to post. You can also add your own music if you have the rights to use it.</p></details>
       </div>
     </div>
@@ -636,6 +657,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     else { var sp = a.querySelector("span"); if (sp) sp.textContent = "Coming soon"; a.style.opacity = ".6"; a.addEventListener("click", function (e) { e.preventDefault(); }); }
   });
 
+  // Mac downloads: show the one-time "Open Anyway" steps right away.
+  var macHelp = document.getElementById("mac-help");
+  function showMacHelp() { if (macHelp) { macHelp.hidden = false; setTimeout(function () { macHelp.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 50); } }
+  cards.forEach(function (a) { if (/^mac/.test(a.dataset.os)) a.addEventListener("click", showMacHelp); });
+  var macClose = document.getElementById("mac-help-close");
+  if (macClose) macClose.addEventListener("click", function () { macHelp.hidden = true; });
+
   function detect() {
     var ua = navigator.userAgent || "";
     var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
@@ -662,6 +690,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       var hero = document.getElementById("hero-dl");
       document.getElementById("hero-dl-label").textContent = "Download for " + NAMES[os] + ", free";
       if (RELEASES && READY[os]) hero.href = mine.href;
+      if (/^mac/.test(os)) hero.addEventListener("click", function () { setTimeout(function () { document.getElementById("download").scrollIntoView({ behavior: "smooth" }); showMacHelp(); }, 300); });
     }
   }
 
