@@ -16,3 +16,6 @@
 {"t":"2026-12-16T08:39:34Z","release":"v1.0.0","asset_id":866006566,"name":"Pace-Windows-Setup.exe","platform":"Windows","count":7,"uploaded":"2026-12-11T15:34:32Z"}
 {"t":"2026-12-19T05:22:01Z","release":"v1.0.0","asset_id":866006566,"name":"Pace-Windows-Setup.exe","platform":"Windows","count":8,"uploaded":"2026-12-11T15:34:32Z"}
 {"t":"2026-12-19T12:21:16Z","release":"v1.0.0","asset_id":866006566,"name":"Pace-Windows-Setup.exe","platform":"Windows","count":12,"uploaded":"2026-12-11T15:34:32Z"}
+{"t":"2026-12-25T06:14:24Z","release":"v1.0.0","asset_id":866010153,"name":"Pace-Linux-x86_64.AppImage","platform":"Linux","count":1,"uploaded":"2026-12-11T15:35:26Z"}
+{"t":"2026-12-25T06:14:24Z","release":"v1.0.0","asset_id":865976291,"name":"Pace-macOS-AppleSilicon.dmg","platform":"Mac","count":3,"uploaded":"2026-12-11T15:27:02Z"}
+{"t":"2026-12-25T06:14:24Z","release":"v1.0.0","asset_id":866052746,"name":"Pace-macOS-Intel.dmg","platform":"Mac","count":2,"uploaded":"2026-12-11T15:46:27Z"}
